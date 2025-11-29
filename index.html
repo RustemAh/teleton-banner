@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner Especial + Video</title>
+
+<style>
+body {
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+}
+
+.banner-container {
+  width:1200px;
+  height:300px;
+  margin:auto;
+  position:relative;
+}
+
+.banner-container img {
+  width:1200px;
+  height:300px;
+  display:block;
+}
+
+/* Video sobre el banner */
+.banner-video {
+  position:absolute;
+  top:15px;
+  left:90px;
+  width:450px;
+  height:270px;
+  border:0;
+  display:block;
+}
+
+/* Pixel GPT */
+#gpt-passback {
+  position:absolute;
+  top:10px;
+  right:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="banner-container">
+
+  <!-- Imagen del banner -->
+  <img src="https://www.epicentrochile.com/wp-content/uploads/2025/11/banner-especial_teleton2015a-copia13.png"
+       alt="Banner especial Teletón">
+
+  <!-- VIDEO DE YOUTUBE EMBEBIDO -->
+  <iframe class="banner-video"
+      src="https://www.youtube.com/embed/w7JQvOZTfkw?autoplay=1&mute=1"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+  </iframe>
+
+  <!-- Pixel / GPT -->
+  <div id="gpt-passback">
+    <script>
+      window.googletag = window.googletag || {cmd: []};
+      googletag.cmd.push(function() {
+        googletag.defineSlot('/21899093516/TAGS/Pixel_Modulos_Streaming',
+          [1, 1], 'gpt-passback')
+          .addService(googletag.pubads());
+        googletag.enableServices();
+        googletag.display('gpt-passback');
+      });
+    </script>
+  </div>
+
+</div>
+
+<!-- AUTO HEIGHT PARA WORDPRESS -->
+<script>
+function sendHeight() {
+  const h = document.documentElement.scrollHeight;
+  parent.postMessage({ height: h }, "*");
+}
+window.onload = sendHeight;
+window.onresize = sendHeight;
+setInterval(sendHeight, 500);
+</script>
+
+</body>
+</html>
